@@ -1,0 +1,69 @@
+{
+  "continues_doi": "10.5281/zenodo.25579345",
+  "dual_exact_finite_field": {
+    "c99_verifier_file": "verification/tier_x_verifier2.c",
+    "c99_verifier_sha256": "d2b5bac96ceee32802384c854fcfb4abc746b06b36c61d39e17f7e03c26fb615",
+    "case1_lin": 77,
+    "case1_quad": 1,
+    "case2_mod4": 1110,
+    "case2_mod8": 66,
+    "certificates_file": "verification/lift45_exact_certificates.dat",
+    "certificates_sha256": "5b0d8fb258b3196b66ce12c4115551846551ff7c6e125c9da60b8dcdf6239d59",
+    "negative_mutants_rejected": 4,
+    "total_verified": 1254
+  },
+  "dual_sat_lrat": {
+    "all_cake_lpr_verified_unsat": true,
+    "all_lrat_digests_unique": true,
+    "case1_srg_count": 78,
+    "case2_1176_matched_to_10_orbits": 1176,
+    "case2_orbit_count": 10,
+    "case2_packings_covered": 1407,
+    "total_dual_lrat_proofs": 176
+  },
+  "dual_smt_side_checks": {
+    "all_verified_z3_and_cvc5": true,
+    "case_ids": [
+      "smt_zmod5_297_nonsquare",
+      "smt_zmod7_12_nonsquare",
+      "smt_zmod7_cube_root_character",
+      "smt_case1_mixed_4_8_split",
+      "smt_case1_f3_nonzero_iff_sq1",
+      "smt_reiman_136_strictly_above_135"
+    ],
+    "count": 6
+  },
+  "explicit_non_lean_completeness_bridges": [
+    "Case 1 completeness of all 78 non-isomorphic srg(45,12,3,3) graphs: Coolsaet, Degraer & Spence (2006) EJC 13(1) #R32.",
+    "Case 2 completeness from Lean's Seidel equation C^2 = 9I_10 to 1,407 packings in 10 S_6 x {+-1} orbits (1,176 canonical H matrices): proved in manuscript Section 2.2 citing Shrikhande (1959) and van Lint & Seidel (1966)."
+  ],
+  "lean_kernel": {
+    "axiom_audit_clean": true,
+    "axioms_permitted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "dropped_hypothesis_lock_mutant_rejected": true,
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "leanchecker_rc": 0,
+    "lock_file": "lean/LockLift45Closure.lean",
+    "lock_sha256": "2c0f5e34d26a68f5b5d412ef720b04392e4d1f8288251bd6e2f458712856e05a",
+    "source_file": "lean/C4Q11Lift45Closure.lean",
+    "source_sha256": "a84a9ec326efc25443fbb0072179352e54fca7ced8c74d3a3f0d9951f0ebac22",
+    "theorems": [
+      "q11_case1_signing_dichotomy",
+      "q11_case1_all_even_impossible",
+      "q11_case1_reflection_f3_reduction",
+      "q11_case1_f3_linear_dual_sound",
+      "q11_case1_f3_quad_dual_sound",
+      "q11_case2_gram_seidel_ten",
+      "q11_case2_mod4_sound",
+      "q11_case2_mod8_sound",
+      "q11_conditional_ramsey_closure"
+    ],
+    "weakened_lock_mutant_rejected": true
+  },
+  "release_tag": "v1.0.0",
+  "zenodo_doi": "10.5281/zenodo.25642179"
+}
