@@ -1,5 +1,5 @@
 #set document(
-  title: "Elimination of the q = 11 Triple-Lift Obstruction: Closing R(C4, B111) <= 135",
+  title: "A Hybrid Proof of R(C4, B111) <= 135 via Triple-Lift Obstructions",
   author: "Christopher Hamilton, OD",
 )
 #set page(paper: "us-letter", margin: (x: 0.88in, y: 0.82in), numbering: "1")
@@ -9,48 +9,64 @@
 #set heading(numbering: "1.")
 
 #align(center)[
-  #text(size: 14.0pt, weight: "bold")[
-    Elimination of the $q = 11$ Triple-Lift Obstruction: \
-    Closing $R(C_4, B_(111)) <= 135$
+  #text(size: 13.8pt, weight: "bold")[
+    A Hybrid Proof of $R(C_4, B_(111)) <= 135$ via Triple-Lift Obstructions
   ]
-  #v(0.4em)
+  #v(0.35em)
   #text(size: 9.8pt)[Christopher Hamilton, OD (ORCID 0009-0007-5367-8615)]
   #v(0.18em)
-  #text(size: 8.6pt, fill: rgb("#4B5563"))[Independent Research Preprint · December 2026]
+  #text(size: 8.4pt, fill: rgb("#4B5563"))[Independent Research Preprint · December 25, 2026 (v1.1.0, revised December 26, 2026 · DOI 10.5281/zenodo.25657402)]
+  #v(0.14em)
+  #text(size: 7.8pt, fill: rgb("#6B7280"))[_Previously titled: "Elimination of the q = 11 Triple-Lift Obstruction: Closing R(C_4, B_111) <= 135" (v1.0.0, DOI 10.5281/zenodo.25642179)._]
 ]
 
-#v(0.5em)
+#v(0.45em)
 #rect(width: 100%, fill: rgb("#F8FAFC"), stroke: 0.6pt + rgb("#CBD5E1"), inset: 8.5pt)[
   #text(weight: "bold")[Abstract.]
-  Faudree, Rousseau, and Sheehan (1978) asked whether $R(C_4, B_(q^2 - q + 1)) <= q^2 + q + 3$ holds for prime
-  powers $q >= 7$. In a companion Lean 4.33.1 release (Hamilton 2026, DOI 10.5281/zenodo.25579345), all remaining
-  prime powers $q >= 7$ except $q = 11$ were resolved, and $R(C_4, B_(111)) <= 135$ was reduced equivalently to
-  nonexistence of a finite triple-lift configuration `Lift45` with either 45 fixed triples (Case 1) or 5 fixed triples
-  and 20 exchanged pairs (Case 2). Here we prove in pure-kernel Lean 4.33.1 (`C4Q11Lift45Closure.lean`, zero `sorry`,
-  zero `native_decide`, standard axioms only) that every Case 1 lift obeys a universal signing dichotomy
-  $T = plus.minus D A D$ via a `ZMod 5` quadratic non-residue obstruction on $(2M - 13I)^2 = 297 I_(45)$, that
-  all-even lifts fail via a `ZMod 7` cube-root phase character giving $W^2 = 12 I_(45)$ where $12 equiv 5 mod 7$ is a
-  non-square, and that Case 2 forces a rank-5 Gram idempotent $G^2 = 12 G$ yielding a $10 times 10$ Seidel matrix
-  $C^2 = 9 I_(10)$. We also prove Lean soundness interfaces for linear and quadratic $FF_3$ dual refutations (Case 1)
-  and mod-4 and mod-8 $FF_2$ dual refutations (Case 2). In Section 2.2 we give the self-contained reduction from
-  $C^2 = 9 I_(10)$ (citing Shrikhande 1959 and van Lint and Seidel 1966) to 1,407 Case 2 packings across 10
-  $S_6 times {plus.minus 1}$ orbits (1,176 canonical $20 times 20$ matrices $H$ modulo global sign). Dual-encoded
-  `cake_lpr` UNSAT proofs (176 unique proofs across all 78 non-isomorphic $"srg"(45,12,3,3)$ bases and all 10 Case 2
-  orbits) and independent Python and blind C99 checks of all 1,254 finite-field duals (78 Case 1 bases plus 1,176
-  Case 2 matrices) refute every instance. Combining the two-hypothesis Lean closure theorem with the published 78-graph
-  classification of Coolsaet, Degraer, and Spence (2006) for Case 1 and the Section 2.2 completeness reduction for
-  Case 2 establishes $134 <= R(C_4, B_(111)) <= 135$.
+  Faudree, Rousseau, and Sheehan (1978) established $q^2 + q + 2 <= R(C_4, B_(q^2 - q + 1)) <= q^2 + q + 4$ for prime
+  powers $q$ and asked whether the upper bound is attained (Problem 1). Prior to our December 25, 2026 release, Y. Chen
+  and Y. Zhong (December 23, 2026, unrefereed; not checked by us) claimed the stronger equality
+  $R(C_4, B_(q^2 - q + 1)) = q^2 + q + 2$ for all prime powers $q >= 4$, including $R(C_4, B_(111)) = 134$. In our
+  companion Lean 4.33.1 archive (Hamilton 2026, DOI 10.5281/zenodo.25579345; attribution updated in v1.2.0,
+  DOI 10.5281/zenodo.25657401), direct Lean proofs established $R(C_4, B_(q^2 - q + 1)) <= q^2 + q + 3$ for all prime
+  powers $q >= 4$ except $q = 11$ (a bound previously implied via Boza's August 24, 2026 transfer inequality,
+  DOI 10.5281/zenodo.22086492, together with star-Ramsey results of Tse, Boza, Waddle, Yi Yu, and Kawane) and reduced
+  $R(C_4, B_(111)) <= 135$ equivalently to nonexistence of a finite triple-lift configuration `Lift45` with either 45
+  fixed triples (Case 1) or 5 fixed triples and 20 exchanged pairs (Case 2). Here we give an independent hybrid proof of
+  the weaker upper bound $R(C_4, B_(111)) <= 135$ (claiming zero new numerical records). Pure-kernel Lean 4.33.1
+  (`C4Q11Lift45Closure.lean`, zero `sorry`, zero `native_decide`, standard axioms only) proves that every Case 1 lift
+  obeys a universal signing dichotomy $T = plus.minus D A D$ via a `ZMod 5` quadratic non-residue obstruction on
+  $(2M - 13I)^2 = 297 I_(45)$, that all-even lifts fail via a `ZMod 7` cube-root phase character giving
+  $W^2 = 12 I_(45)$ ($12 equiv 5 mod 7$ non-square), and that Case 2 forces a rank-5 Gram idempotent $G^2 = 12 G$
+  yielding a $10 times 10$ Seidel matrix $C^2 = 9 I_(10)$, alongside soundness interfaces for $FF_3$ and $FF_2$ dual
+  refutations. Section 2.2 bridges $C^2 = 9 I_(10)$ (citing Shrikhande 1959 and van Lint and Seidel 1966) to 1,407 Case 2
+  packings across 10 $S_6 times {plus.minus 1}$ orbits (1,176 canonical $20 times 20$ matrices $H$). Dual-encoded
+  `cake_lpr` UNSAT proofs (176 unique proofs across all 78 $"srg"(45,12,3,3)$ bases and all 10 Case 2 orbits) and
+  independent Python and C99 checks of all 1,254 finite-field duals refute every instance. Combining the two-hypothesis
+  Lean theorem with Coolsaet, Degraer, and Spence (2006) (Case 1) and Section 2.2 (Case 2) yields an independent hybrid
+  proof of $134 <= R(C_4, B_(111)) <= 135$.
 ]
 
-= Problem and Scope
+= Problem, Prior Art, and Scope
 
 For integers $n >= 1$, let $B_n = K_2 + overline(K)_n$ denote the $n$-page book graph. Problem 1 of Faudree, Rousseau,
-and Sheehan (1978) asks whether $R(C_4, B_(q^2 - q + 1)) <= q^2 + q + 3$ holds for prime powers $q$. In earlier
-Lean 4.33.1 work (`C4FRS7CompleteResolution` and `C4Q11DeepObstructions`, Hamilton 2026, DOI 10.5281/zenodo.25579345),
-every remaining open prime power $q >= 7$ except $q = 11$ was settled, leaving $134 <= R(C_4, B_(111)) <= 136$
-(lower bound from Radziszowski 2024; upper bound from Reiman's inequality) and proving an exact equivalence
-`q11_iff_triple_lift` between `C4BookGraph 135 111` and a finite triple-lift structure `Lift45` on 45 triples with
-involution $p$ fixing either 45 triples (Case 1) or 5 triples (Case 2).
+and Sheehan (1978) asks whether $R(C_4, B_(q^2 - q + 1)) = q^2 + q + 4$ occurs for prime powers $q$. In our companion
+Lean 4.33.1 archive (`C4FRS7CompleteResolution` and `C4Q11DeepObstructions`, Hamilton 2026, original dependency
+DOI 10.5281/zenodo.25579345; revised attribution in v1.2.0, DOI 10.5281/zenodo.25657401), direct Lean proofs gave
+$R(C_4, B_(q^2 - q + 1)) <= q^2 + q + 3$ for all prime powers $q >= 4$ with $q != 11$ (a bound already settled or
+implied earlier through Luis Boza's August 24, 2026 Corollary 3.2, DOI 10.5281/zenodo.22086492, by Tse, Boza, Waddle,
+Yi Yu, and Kawane) and reduced the historical $[134, 136]$ case at $q = 11$ (lower bound from Faudree, Rousseau, and
+Sheehan 1978, tabulated in Radziszowski 2026 DS1 Rev. 18 §4.4(c)) via an exact Lean equivalence `q11_iff_triple_lift`
+between `C4BookGraph 135 111` and a finite triple-lift structure `Lift45` on 45 triples with involution $p$ fixing
+either 45 triples (Case 1) or 5 triples (Case 2).
+
+*Prior-art and Revision Note (v1.1.0, December 26, 2026):* Two days prior to our December 25, 2026 `v1.0.0` release
+(specifically December 23, 2026, 17:43:23 UTC), Y. Chen and Y. Zhong posted an unrefereed preprint (`ChenDuan01/ramsey-quadrilateral-books`, Theorem 1; not checked by us) claiming $R(C_4, B_(q^2 - q + 1)) <= q^2 + q + 2$ for all integers
+$q >= 4$, and hence $R(C_4, B_(111)) = 134$---stronger by one than the bound $R(C_4, B_(111)) <= 135$ proved here.
+Revision `v1.1.0` retitles this addendum accordingly, credits Chen and Zhong (2026) and Boza (2026), claims zero new
+numerical records, and removes internal host-environment labels from Table 1 while keeping every Lean proof module
+(`lean/`), certificate file, verifier, and verification receipt under `verification/` byte-identical to `v1.0.0`. We
+thank Luis Boza Prieto for correspondence bringing Boza (2026) to our attention.
 
 To keep the exact boundary between machine-checked kernel theorems and non-Lean arguments transparent, our top Lean
 theorem `q11_conditional_ramsey_closure` takes two explicit hypotheses (`hCase2` and `hNoSRG45ReflectionLift`):
@@ -150,23 +166,23 @@ differences refutes every signing (`q11_case2_mod8_sound` interface).
     stroke: none,
     align: (left, center, left, right),
     table.hline(stroke: 1.0pt),
-    table.header([*Layer*], [*Checks*], [*Artifact and Independent Checker*], [*Result*]),
+    table.header([*Layer*], [*Units*], [*Artifact and Independent Checker*], [*Result*]),
     table.hline(stroke: 0.6pt),
-    [Lean 4.33.1], [9], [`C4Q11Lift45Closure.lean`, body+type lock `LockLift45Closure.lean` (2 negative lock mutants rejected), `leanchecker`, 165 decls, standard axioms only], [PASS],
-    [Dual SAT LRAT], [176], [78 Case 1 SRGs + 10 Case 2 orbits (1,407 packings) $times$ 2 zero-shared-code CNF encoders + `cake_lpr`], [176 UNSAT],
-    [Dual Exact Duals], [1,254], [78 Case 1 $FF_3$ + 1,176 Case 2 $FF_2$ duals checked by Python + blind C99 (`-Wall -Wextra -Werror`, 4/4 mutants rejected)], [1,254 PASS],
-    [Dual SMT Checks], [6], [ZMod 5/7 non-residue, cube-root sum, 4+8 split, $FF_3$ square, and Reiman 136 vs. 135 side-checks in Z3 + cvc5], [6 UNSAT],
+    [Lean 4.33.1], [9 thms], [`C4Q11Lift45Closure.lean`, body+type lock `LockLift45Closure.lean` (2 negative lock mutants rejected), `leanchecker`, 165 decls, standard axioms only], [PASS],
+    [Dual SAT LRAT], [176 proofs], [78 Case 1 SRGs + 10 Case 2 orbits (1,407 packings) $times$ 2 zero-shared-code CNF encoders + `cake_lpr`], [176 UNSAT],
+    [Dual Exact Duals], [1,254 duals], [78 Case 1 $FF_3$ + 1,176 Case 2 $FF_2$ duals checked by Python + standalone C99 (`-Wall -Wextra -Werror`, 4/4 mutants rejected)], [1,254 PASS],
+    [Dual SMT Checks], [6 checks], [ZMod 5/7 non-residue, cube-root sum, 4+8 split, $FF_3$ square, and Reiman 136 vs. 135 side-checks in Z3 + cvc5], [6 UNSAT],
     table.hline(stroke: 1.0pt),
   ),
-  caption: [Independent replay summary executed inside `math-compute.slice` (invoked with `env -i PATH=... ELAN_HOME=... math-run`, 42 s wall time). All 184 computational checks wire into the closing ledger node while explicitly recording the two non-Lean completeness bridges.],
+  caption: [Independent clean-environment replay across four separate verification layers (9 Lean theorems, 176 dual-encoded `cake_lpr` SAT proofs, 1,254 exact finite-field duals, and 6 dual SMT side checks; 42 s wall time), while explicitly recording the two non-Lean completeness bridges.],
 ) <tab-verification>
 
-@tab-verification summarizes our independent replay across four verification layers. Every SAT obstruction was proved
-UNSAT using two zero-shared-code CNF encoders (one-hot BFS spanning tree vs. 2-bit auxiliary-difference DFS spanning
-tree for Case 1; un-gauged XOR truth-table vs. tree-gauged sequential DP for Case 2) and independently verified by
-`cake_lpr` with 176 globally unique LRAT digests. Every one of the 1,254 finite-field duals (78 Case 1 bases plus
-1,176 Case 2 canonical $H$ matrices) was checked by both Python and a blind standalone C99 checker written strictly
-from the mathematical specification.
+@tab-verification summarizes our independent replay across four separate verification layers. Every SAT obstruction was
+proved UNSAT using two zero-shared-code CNF encoders (one-hot BFS spanning tree vs. 2-bit auxiliary-difference DFS
+spanning tree for Case 1; un-gauged XOR truth-table vs. tree-gauged sequential DP for Case 2) and independently verified
+by `cake_lpr` with 176 globally unique LRAT digests. Every one of the 1,254 finite-field duals (78 Case 1 bases plus
+1,176 Case 2 canonical $H$ matrices) was checked by both Python and a standalone C99 checker written strictly from the
+mathematical specification.
 
 @fig-obstruction displays the obstruction breakdown across the 1,254 matrices (Panel A) and tests out-of-sample
 behavior of the generalized $FF_3$ sum-zero consistency operator on two external strongly regular graph catalogs
@@ -187,13 +203,17 @@ graphs in `sr361566rep.g6` ($"srg"(36,15,6,6)$, 99.1%, 212 gauge-rigid) and 85 o
 
 = References
 
+Boza, L. (2026). On Quadrilateral–Book Ramsey Numbers. _Zenodo_, August 24, 2026, DOI 10.5281/zenodo.22086492.
+
+Chen, Y., and Zhong, Y. (2026). Exact Ramsey numbers for a quadrilateral versus a book with $q^2 - q + 1$ pages. _GitHub repository_ `ChenDuan01/ramsey-quadrilateral-books` (unrefereed, December 23, 2026).
+
 Coolsaet, K., Degraer, J., and Spence, E. (2006). The strongly regular (45,12,3,3) graphs. _Electronic Journal of Combinatorics_, 13(1), \#R32.
 
-Faudree, R. J., Rousseau, C. C., and Sheehan, J. (1978). Strongly regular graphs and finite Ramsey theory. _Linear Algebra and Its Applications_, 21(3), 241–249.
+Faudree, R. J., Rousseau, C. C., and Sheehan, J. (1978). More from the good book. _Proceedings of the Ninth Southeastern Conference on Combinatorics, Graph Theory, and Computing_, Congressus Numerantium 21, 289–299.
 
-Hamilton, C. (2026). Formal Ramsey Theory Across Three Families: Quadrilateral-Book Exact Closures, Off-Diagonal Book Rigidity, and Copy-Lift Lower Bounds (v1.1.0, incl. `C4FRS7CompleteResolution` and `C4Q11DeepObstructions`). _Zenodo_, DOI 10.5281/zenodo.25579345.
+Hamilton, C. (2026). Formal Ramsey Theory Across Three Families: Quadrilateral-Book Exact Closures, Off-Diagonal Book Rigidity, and Copy-Lift Lower Bounds (original Lean dependency v1.1.0, DOI 10.5281/zenodo.25579345; revised attribution v1.2.0, DOI 10.5281/zenodo.25657401; Concept DOI 10.5281/zenodo.25574629). _Zenodo_.
 
-Radziszowski, S. P. (2024). Small Ramsey numbers (Revision 17). _Electronic Journal of Combinatorics_, Dynamic Survey DS1.
+Radziszowski, S. P. (2026). Small Ramsey numbers (Revision 18, April 2026). _Electronic Journal of Combinatorics_, Dynamic Survey DS1.
 
 Shrikhande, S. S. (1959). The uniqueness of the $L_2$ association scheme. _Annals of Mathematical Statistics_, 30(3), 781–798.
 

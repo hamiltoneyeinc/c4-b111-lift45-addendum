@@ -1,6 +1,7 @@
 {
-  "title": "Elimination of the q = 11 Triple-Lift Obstruction: Closing R(C4, B111) <= 135",
-  "version": "1.0.0",
+  "title": "A Hybrid Proof of R(C4, B111) <= 135 via Triple-Lift Obstructions",
+  "version": "1.1.0",
+  "publication_date": "2026-12-26",
   "upload_type": "publication",
   "publication_type": "preprint",
   "creators": [
@@ -16,12 +17,22 @@
       "resource_type": "publication-preprint"
     },
     {
-      "identifier": "https://github.com/hamiltoneyeinc/c4-b111-lift45-addendum/tree/v1.0.0",
-      "relation": "isSupplementTo",
+      "identifier": "10.5281/zenodo.25657401",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.22086492",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://github.com/hamiltoneyeinc/c4-b111-lift45-addendum/tree/v1.1.0",
+      "relation": "isSupplementedBy",
       "resource_type": "software"
     }
   ],
-  "description": "This 4-page preprint resolves the q = 11 triple-lift obstruction (Lift45) for R(C4, B111) <= 135, continuing DOI 10.5281/zenodo.25579345 on Problem 1 of Faudree, Rousseau, and Sheehan (1978). Pure-kernel Lean 4.33.1 theorems (C4Q11Lift45Closure.lean, zero sorry, zero native_decide, standard axioms only) prove the universal Case 1 signing dichotomy via a ZMod 5 quadratic non-residue obstruction on (2M - 13I)^2 = 297I, eliminate all-even lifts via a ZMod 7 cube-root phase character giving W^2 = 12I (12 = 5 non-square mod 7), reduce Case 2 to a 10x10 Seidel equation C^2 = 9I, and prove soundness interfaces for F3 linear/quadratic and F2 mod-4/mod-8 dual refutations. Section 2.2 proves the completeness bridge from C^2 = 9I (citing Shrikhande 1959 and van Lint and Seidel 1966) to 1,407 packings across 10 symmetry orbits (1,176 canonical 20x20 matrices H). All 78 non-isomorphic srg(45,12,3,3) bases and all 10 Case 2 orbits are refuted by 176 unique dual-encoded cake_lpr UNSAT proofs, and all 78 + 1,176 = 1,254 finite-field duals are independently verified by Python and blind standalone C99 checkers. Combining the two-hypothesis Lean closure theorem with Coolsaet, Degraer, and Spence (2006) for Case 1 base completeness and Section 2.2 for Case 2 completeness establishes 134 <= R(C4, B111) <= 135.",
+  "description": "Version 1.1.0 (December 26, 2026; previously titled 'Elimination of the q = 11 Triple-Lift Obstruction: Closing R(C4, B111) <= 135' in v1.0.0, DOI 10.5281/zenodo.25642179) updates prior-art attribution to credit Y. Chen and Y. Zhong (December 23, 2026, unrefereed, ChenDuan01/ramsey-quadrilateral-books), who claimed the stronger equality R(C4, B111) = 134 two days before our v1.0.0 release, and L. Boza (August 24, 2026, DOI 10.5281/zenodo.22086492). Zero new numerical records are claimed; this addendum documents an independent hybrid proof of the weaker bound R(C4, B111) <= 135 via the Lift45 reduction from DOI 10.5281/zenodo.25579345 (attribution updated in v1.2.0, DOI 10.5281/zenodo.25657401). Pure-kernel Lean 4.33.1 theorems (9 public theorems in C4Q11Lift45Closure.lean, zero sorry, zero native_decide, standard axioms only) prove the Case 1 signing dichotomy (ZMod 5), eliminate all-even lifts (ZMod 7), reduce Case 2 to C^2 = 9I_10, and prove soundness interfaces for F3 and F2 dual refutations. Section 2.2 bridges C^2 = 9I_10 (citing Shrikhande 1959 and van Lint and Seidel 1966) to 1,407 packings across 10 symmetry orbits (1,176 canonical 20x20 matrices H). All 78 non-isomorphic srg(45,12,3,3) bases (Coolsaet, Degraer, and Spence 2006) and all 10 Case 2 orbits are refuted by 176 unique dual-encoded cake_lpr UNSAT proofs, and all 1,254 finite-field duals are independently verified by Python and standalone C99 checkers. All Lean modules, certificates, verifiers, and verification receipts remain byte-identical to v1.0.0.",
   "access_right": "open",
   "license": "cc-by-4.0",
   "keywords": [
